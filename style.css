@@ -1,0 +1,98 @@
+*{
+    /* border: solid  1px  black        ; */
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+html{
+    border: solid 1px red;
+    background-color: lightyellow;
+    height: 100%;
+    width: 100%;
+}
+body{
+    /* border: solid 1px green; */
+    background-color: lightyellow;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content:center;
+    /* align-items: center */
+    
+
+    ;
+}
+
+.card{
+    border: solid 1px blue;
+    background-color: white;
+    height: 1000px;
+    width: 1200px    ;
+    display: flex;
+}
+
+.left {
+    width: 30%;
+    background-image: url("https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Roasted_coffee_beans.jpg/1280px-Roasted_coffee_beans.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.right {
+    width: 70%;
+}
+h1,h2,h3,li,p{
+    /* margin: 10px 10px; */
+    padding: 10px ;
+}
+h1{
+    /* border:solid 1px red; */
+    font-size: 40px;
+}
+.s_text{
+    /* border: solid 1px red; */
+    font-size: 20px;
+    margin: 20px;
+}
+
+ul {
+    display: flex;
+    list-style-type: none;
+    padding: 0;
+}
+
+ul li {
+    flex: 1;
+    text-align: center;
+}
+
+/* 定義左右抖動的動畫 */
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+
+ul li h3 {
+    background-color: brown;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer; /* 讓滑鼠游標變為手型，提示可點擊 */
+    width: 80%;      /* 設定按鈕寬度，避免滿版 */
+    margin: 10px auto; /* 讓按鈕水平置中 */
+}
+
+ul li h3:hover {
+    animation: shake 0.3s; /* 滑鼠移入時執行 0.3秒 的抖動動畫 */
+}
+
+/* 預設隱藏 li 裡面除了 h3 以外的所有內容 */
+ul li > :not(h3) {
+    display: none;
+}
+
+/* 當滑鼠移到 h3 時，顯示 h3 後面的兄弟元素 (即原本被隱藏的內容) */
+ul li h3:hover ~ * {
+    display: block;
+}
